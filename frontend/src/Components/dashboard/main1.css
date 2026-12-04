@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap');
+
+/* Everything below is scoped to .dc-root so it cannot leak into the rest of the app. */
+.dc-root{display:flex;flex-direction:column;min-height:100vh;line-height:normal;-webkit-text-size-adjust:100%}
+/* Undo Tailwind preflight so the page renders exactly like the reference HTML */
+.dc-root *,.dc-root *::before,.dc-root *::after{box-sizing:content-box}
+.dc-root svg{display:inline;vertical-align:baseline}
+.dc-root input{padding:1px 2px}
+.dc-root input::placeholder{color:#757575;opacity:1}
+
+.dc-root{margin:0;background:#F4F1EA;color:#0B1220;font-family:'Inter',system-ui,sans-serif}
+.dc-root a{color:inherit;text-decoration:none}
+.dc-root a:hover{color:#C2410C}
+.dc-root h1,.dc-root h2,.dc-root h3,.dc-root p{margin:0}
+.dc-root .wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.dc-root .sec{padding:88px 0 0}
+.dc-root .eyebrow{font:500 13px 'JetBrains Mono',monospace;color:#C2410C;letter-spacing:.04em;text-transform:uppercase}
+.dc-root .h2{font:700 36px/1.15 'Fraunces',Georgia,serif;margin-top:10px}
+.dc-root .sub{color:#4B5563;font-size:17px;line-height:1.5;margin-top:10px;max-width:560px}
+.dc-root .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.dc-root .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.dc-root .card{background:#fff;border:1px solid #DDD6C8;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.dc-root .av{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 16px 'Fraunces',Georgia,serif;color:#0B1220;flex:none}
+.dc-root .row{display:flex;align-items:center;gap:14px}
+.dc-root .name{font:700 18px 'Fraunces',Georgia,serif}
+.dc-root .muted{color:#4B5563;font-size:14px}
+.dc-root .tags{display:flex;flex-wrap:wrap;gap:8px}
+.dc-root .tag{font:500 12px 'JetBrains Mono',monospace;background:#ECE7DC;border-radius:8px;padding:6px 10px;color:#1F2937}
+.dc-root .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;font:600 15px 'Inter',sans-serif;border:1.5px solid #0B1220;background:transparent;color:#0B1220;cursor:pointer;box-sizing:border-box}
+.dc-root .btn.pri{background:#C2410C;border-color:#C2410C;color:#fff}
+.dc-root .btn.lime{background:#C8F169;border-color:#C8F169;color:#0B1220}
+.dc-root .score{font:700 13px 'JetBrains Mono',monospace;background:#FBDDCB;color:#6B2105;border-radius:999px;padding:6px 12px;white-space:nowrap}
+.dc-root .foot{display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid #DDD6C8;margin-top:auto}
+.dc-root .q{font-size:17px;line-height:1.55}
+.dc-root .lb{display:grid;grid-template-columns:48px 1fr 120px 120px;gap:16px;align-items:center;padding:16px 24px;border-top:1px solid #DDD6C8}
+.dc-root .fl a{display:block;padding:6px 0;color:#B6BDCB;font-size:15px}
+.dc-root .fl a:hover{color:#C8F169}
+.dc-root .nav a.l{font-weight:500;font-size:15px;padding:12px 4px}
+.dc-root .ql{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:14px;font-weight:500;min-width:88px;text-align:center}
+.dc-root .ql i{width:44px;height:44px;border-radius:14px;background:#fff;border:1px solid #DDD6C8;display:flex;align-items:center;justify-content:center}
+.dc-root .pc{display:flex;flex-direction:column;gap:14px}
+.dc-root .tile{position:relative;height:380px;border-radius:24px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:24px 18px;box-sizing:border-box}
+.dc-root .tile:after{content:"";position:absolute;inset:auto 0 0 0;height:60%;background:linear-gradient(transparent,rgba(5,10,25,.7));pointer-events:none}
+.dc-root .tile>*{position:relative;z-index:1}
+.dc-root .tile .big{position:absolute;z-index:0;top:48px;left:50%;transform:translateX(-50%);width:112px;height:112px;border-radius:50%;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font:700 40px 'Fraunces',Georgia,serif}
+.dc-root .tile .tl{position:absolute;top:16px;left:16px;z-index:2;font:700 13px 'JetBrains Mono',monospace;background:#C8F169;color:#0B1220;border-radius:999px;padding:6px 12px}
+.dc-root .tile .tr{position:absolute;top:12px;right:12px;z-index:2;min-height:40px;padding:0 16px;font-size:14px;background:#fff;border-color:#fff;color:#0B1220}
+.dc-root .tile h3{font:700 30px/1.1 'Fraunces',Georgia,serif;margin:0}
+.dc-root .tile .role{font-size:14px;color:#E5E9F5;margin-top:6px}
+.dc-root .tile .tg{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
+.dc-root .tile .tg span{font:500 12px 'JetBrains Mono',monospace;background:rgba(255,255,255,.2);border-radius:999px;padding:5px 10px}
+.dc-root .cap{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 6px;font-weight:600;font-size:15px}
+.dc-root .tile.lg{grid-column:span 2}
+.dc-root .tile.lg h3{font-size:42px}
+.dc-root .hs{display:flex;gap:20px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x proximity}
+.dc-root .hs .pc{flex:0 0 330px;scroll-snap-align:start}
+.dc-root .pod{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;gap:12px;text-align:center}
+.dc-root .pod .bar{border-radius:16px 16px 0 0;color:#fff;font:700 56px 'Fraunces',Georgia,serif;display:flex;align-items:flex-start;justify-content:center;padding-top:14px}
+.dc-root .lbr{display:grid;grid-template-columns:40px 1fr auto;gap:14px;align-items:center;padding:16px 20px;border-top:1px solid #DDD6C8}
+@media(max-width:700px){
+.dc-root .tile.lg{grid-column:auto}
+}

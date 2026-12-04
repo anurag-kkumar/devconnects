@@ -63,10 +63,10 @@ const ResourceSharing = () => {
   };
 
   return (
-    <div className="max-w-2xl mx-auto p-8 bg-slate-100 rounded-lg shadow-xl">
+    <div className="max-w-2xl mx-auto p-8 bg-[#F4F1EA] rounded-lg shadow-xl">
       <Card className="shadow-lg rounded-lg bg-white">
         <CardContent>
-          <Typography variant="h4" className="text-center font-extrabold text-blue-900/90 mb-4 pb-4">
+          <Typography variant="h4" className="text-center font-extrabold text-[#0B1220] mb-4 pb-4">
             Share Your Resources
           </Typography>
 
@@ -94,7 +94,7 @@ const ResourceSharing = () => {
                 name='file'
                 type="file"
                 onChange={handleFileChange}
-                className="mt-2 block w-full text-sm text-gray-500 file:py-2 file:px-4 file:border file:border-gray-300 file:rounded-md file:bg-gray-50 file:text-sm file:font-semibold file:text-blue-700 hover:file:bg-blue-100"
+                className="mt-2 block w-full text-sm text-gray-500 file:py-2 file:px-4 file:border file:border-gray-300 file:rounded-md file:bg-gray-50 file:text-sm file:font-semibold file:text-orange-700 hover:file:bg-orange-100"
               />
             </div>
 
@@ -143,21 +143,21 @@ const ResourceSharing = () => {
           resources.map((resource, index) => (
             <Card
               key={index}
-              className="bg-white rounded-lg shadow-lg border border-gray-200 hover:bg-yellow-50/20 hover:border-yellow-500 shadow-lg p-4 hover:shadow-xl hover:scale-[1.02] transition-transform duration-300 ease-in-out"
+              className="bg-white rounded-lg shadow-lg border border-gray-200 hover:bg-orange-50/60 hover:border-orange-700 shadow-lg p-4 hover:shadow-xl hover:scale-[1.02] transition-transform duration-300 ease-in-out"
             >
               <CardContent>
                 <Typography
                   variant="body1"
                   className="text-lg font-semibold text-gray-700 mb-2"
                 >
-                  <span className="font-bold text-purple-500/80">Category:</span>
+                  <span className="font-bold text-orange-700">Category:</span>
                   <br></br> 
                   <span className="font-bold text-black-800/90">{resource.Category}</span>
                 </Typography>
 
                 {resource.fileLink && (
                   <Typography variant="body2" className="mb-2">
-                    <strong className="text-blue-600/80">File:</strong>{' '}
+                    <strong className="text-orange-700">File:</strong>{' '}
                     <span
                       className="text-gray-500 block break-words overflow-hidden"
                     >
@@ -168,12 +168,12 @@ const ResourceSharing = () => {
 
                 {resource.link && (
                   <Typography variant="body2">
-                    <strong className="text-blue-600/80">Link:</strong>{' '}
+                    <strong className="text-orange-700">Link:</strong>{' '}
                     <a
                       href={resource.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-blue-500 underline hover:text-blue-700"
+                      className="text-orange-700 underline hover:text-orange-700"
                     >
                       {resource.link}
                     </a>
@@ -186,7 +186,7 @@ const ResourceSharing = () => {
                     href={resource.fileLink} 
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition duration-300"
+                    className="bg-orange-700 text-white px-4 py-2 rounded-lg hover:bg-orange-800 transition duration-300"
                   >
                     View File
                   </a>

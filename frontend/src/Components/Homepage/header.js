@@ -4,42 +4,23 @@ import { Link } from 'react-router-dom';
 
 function Header({ scrollToAbout }) {
   return (
-    <header className="bg-[#F4F1EA] shadow-md sticky top-0 z-10">
+    <header className="bg-[#F4F1EA]/90 backdrop-blur-md sticky top-0 z-10 border-b border-black/5">
       <div className="container mx-auto px-6 py-4">
-        <nav className="flex items-center justify-between">
-          
-          {/* Logo */}
-          <div className="text-3xl font-bold text-blue-700">
-            <Link to="/" className="text-[#0B1220] hover:text-blue-700 transition">
-              DEV<span className="font-extrabold text-sky-500">Connect</span>
-            </Link>
-          </div>
+        <nav className="flex items-center justify-between flex-wrap gap-4">
+          <Link to="/" className="font-display text-3xl font-bold text-[#0B1220]">
+            DEV<span className="text-orange-700">Connect</span>
+          </Link>
 
-          {/* Navigation Links */}
-          <div className="space-x-8 flex items-center">
+          <div className="flex items-center gap-2 md:gap-6">
+            <Link to="/" className="px-2 py-2 font-medium text-slate-700 hover:text-orange-700 transition">Home</Link>
+            <Link to="/home_eventslist" className="px-2 py-2 font-medium text-slate-700 hover:text-orange-700 transition">Events</Link>
+            <button onClick={scrollToAbout} className="px-2 py-2 font-medium text-slate-700 hover:text-orange-700 transition">About</button>
+            <Link to="/login" className="px-2 py-2 font-semibold text-[#0B1220] hover:text-orange-700 transition">Login</Link>
             <Link
-              to="/"
-              className="text-gray-700 hover:text-blue-600 border-2 px-3 py-1 rounded-lg transition duration-200 text-lg"
+              to="/signup"
+              className="rounded-full bg-orange-700 px-5 py-2.5 font-semibold text-white hover:bg-orange-800 transition"
             >
-              Home
-            </Link>
-            <Link
-              to="/home_eventslist"
-              className="text-gray-700 hover:text-blue-600 border-2 px-3 py-1 rounded-lg transition duration-200 text-lg"
-            >
-              Events
-            </Link>
-            <button
-              onClick={scrollToAbout}
-              className="text-gray-700 hover:text-blue-600 border-2 px-3 py-1 rounded-lg transition duration-200 text-lg"
-            >
-              About
-            </button>
-            <Link
-              to="/login"
-              className="text-white bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg font-semibold transition duration-200"
-            >
-              Login
+              Create account
             </Link>
           </div>
         </nav>

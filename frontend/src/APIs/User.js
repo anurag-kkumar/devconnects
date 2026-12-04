@@ -1,96 +1,140 @@
+
 import axios from "axios";
+
 const url = "http://localhost:8080";
+
+// Axios instance
+const API = axios.create({
+  baseURL: url,
+});
+
+// ================= SIGN UP =================
 
 export const signUp = async (data) => {
   try {
-    let res = await axios.post(`${url}/signUp`, data);
-    return res;
+    return await API.post("/signUp", data);
   } catch (error) {
-    console.log(error);
+    console.error(
+      "Signup error:",
+      error.response?.data || error.message
+    );
+    throw error;
   }
 };
+
+// ================= LOGIN =================
 
 export const logIn = async (data) => {
   try {
-    let res = await axios.post(`${url}/logIn`, data);
-    return res;
+    return await API.post("/logIn", data);
   } catch (error) {
-    console.log(error);
+    console.error(
+      "Login error:",
+      error.response?.data || error.message
+    );
+    throw error;
   }
 };
+
+// ================= GET ALL USERS =================
 
 export const getAllUsers = async () => {
   try {
-    let res = await axios.get(`${url}/getAllUsers`);
-    return res;
+    return await API.get("/getAllUsers");
   } catch (error) {
-    console.log(error);
+    console.error(
+      "Get users error:",
+      error.response?.data || error.message
+    );
+    throw error;
   }
 };
+
+// ================= UPDATE USER PROFILE =================
 
 export const updateUser = async (data) => {
   try {
-    const res = await axios.patch(`${url}/updateUser`, data, {
-      headers: {
-        'Content-Type': 'multipart/form-data',
-      },
-    });
-    return res;
+    // Axios automatically sets the multipart boundary for FormData.
+    return await API.patch("/updateUser", data);
   } catch (error) {
-    console.error('Error in updateUser API call:', error.response?.data || error.message);
+    console.error(
+      "Profile update error:",
+      error.response?.data || error.message
+    );
     throw error;
   }
 };
+
+// ================= GET CONNECTIONS =================
 
 export const getConnections = async (userId) => {
   try {
-    let res = await axios.get(`${url}/getConnections/${userId}`, userId);
-    return res;
+    return await API.get(`/getConnections/${userId}`);
   } catch (error) {
-    console.error("Error fetching connections:", error);
+    console.error(
+      "Get connections error:",
+      error.response?.data || error.message
+    );
+    throw error;
   }
 };
+
+// ================= ACCEPT CONNECTION REQUEST =================
 
 export const acceptConnectionRequest = async (data) => {
   try {
-    const response = await axios.post(`${url}/acceptConnectionRequest`, data);
+    const response = await API.post("/acceptConnectionRequest", data);
     return response.data;
   } catch (error) {
-    console.error("Error accepting connection:", error);
+    console.error(
+      "Accept connection error:",
+      error.response?.data || error.message
+    );
     throw error;
   }
 };
+
+// ================= SEND CONNECTION REQUEST =================
 
 export const sendConnectionRequest = async (data) => {
   try {
-    const response = await axios.post(`${url}/sendConnectionRequest`, data);
+    const response = await API.post("/sendConnectionRequest", data);
     return response.data;
   } catch (error) {
-    console.error("Error sending connection request:", error);
+    console.error(
+      "Send connection error:",
+      error.response?.data || error.message
+    );
     throw error;
   }
 };
+
+// ================= REMOVE CONNECTION REQUEST =================
 
 export const removeConnectionRequest = async (data) => {
   try {
-    const response = await axios.post(`${url}/removeConnectionRequest`, data);
+    const response = await API.post("/removeConnectionRequest", data);
     return response.data;
   } catch (error) {
-    console.error("Error sending connection request:", error);
+    console.error(
+      "Remove connection error:",
+      error.response?.data || error.message
+    );
     throw error;
   }
 };
 
+// ================= GET PENDING REQUESTS =================
+
 export const getPendingRequests = async (userId) => {
   try {
-    const response = await axios.get(
-      `${url}/pendingRequests/${userId}`,
-      userId
-    );
-    // console.log("hey");
+    const response = await API.get(`/pendingRequests/${userId}`);
     return response.data;
   } catch (error) {
-    console.error("Error sending connection request:", error);
+    console.error(
+      "Get pending requests error:",
+      error.response?.data || error.message
+    );
     throw error;
   }
 };

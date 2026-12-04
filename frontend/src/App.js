@@ -1,4 +1,5 @@
 import './App.css';
+import './devconnect-theme.css';
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import Homepage from "./Components/Homepage/body";
 import Dashboard from "./Components/dashboard/main";

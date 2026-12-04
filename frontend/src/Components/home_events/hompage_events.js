@@ -8,7 +8,7 @@ function HomeEvents() {
             <div>
                 <Header />
             </div>
-            <div className='pt-5 bg-blue-800'>
+            <div className='pt-5 bg-[#F4F1EA]'>
                 <EventsList />
             </div>
         </div>

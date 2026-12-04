@@ -1,4 +1,4 @@
-// src/Components/Auth/Signup.js
+
 import React, { useState } from "react";
 import {
   TextField,
@@ -11,23 +11,68 @@ import {
 } from "@mui/material";
 import { Link, useNavigate } from "react-router-dom";
 import { signUp } from "./../../APIs/User";
+
 const Signup = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+
   const navigate = useNavigate();
 
   const handleSignup = async (e) => {
-    try{
-      let result = await signUp({ name, email, password });
-      localStorage.setItem('token',result.data.token);
-      localStorage.setItem('email',email);
-      navigate("/profile");
+    e.preventDefault();
+
+    // Validate empty fields
+    if (!name.trim() || !email.trim() || !password || !confirmPassword) {
+      alert("Please fill in all fields");
+      return;
     }
-    catch(error){
-      console.log('login failed',error);
-      alert("SignUp Failed");
+
+    // Validate password
+    if (password.length < 8) {
+      alert("Password must contain at least 8 characters");
+      return;
+    }
+
+    // Confirm password
+    if (password !== confirmPassword) {
+      alert("Passwords do not match");
+      return;
+    }
+
+    try {
+      setLoading(true);
+
+      const result = await signUp({
+        name: name.trim(),
+        email: email.trim().toLowerCase(),
+        password,
+      });
+
+      // Check backend response
+      if (result.data?.token) {
+        localStorage.setItem("token", result.data.token);
+        localStorage.setItem(
+          "email",
+          email.trim().toLowerCase()
+        );
+
+        navigate("/profile");
+      } else {
+        alert("Signup successful, but no authentication token was returned.");
+      }
+
+    } catch (error) {
+      console.error("Signup failed:", error);
+
+      alert(
+        error.response?.data?.message ||
+        "Signup failed. Please try again."
+      );
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -61,21 +106,16 @@ const Signup = () => {
           >
             Create an Account
           </Typography>
-          <form>
+
+          <form onSubmit={handleSignup}>
             <TextField
               label="Name"
               fullWidth
               margin="normal"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              sx={{
-                "& .MuiInputLabel-root": { color: "#2196f3" },
-                "& .MuiOutlinedInput-root": {
-                  "& fieldset": { borderColor: "#2196f3" },
-                  "&:hover fieldset": { borderColor: "#1976d2" },
-                },
-              }}
             />
+
             <TextField
               label="Email"
               type="email"
@@ -83,14 +123,8 @@ const Signup = () => {
               margin="normal"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              sx={{
-                "& .MuiInputLabel-root": { color: "#2196f3" },
-                "& .MuiOutlinedInput-root": {
-                  "& fieldset": { borderColor: "#2196f3" },
-                  "&:hover fieldset": { borderColor: "#1976d2" },
-                },
-              }}
             />
+
             <TextField
               label="Password"
               type="password"
@@ -98,14 +132,8 @@ const Signup = () => {
               margin="normal"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              sx={{
-                "& .MuiInputLabel-root": { color: "#2196f3" },
-                "& .MuiOutlinedInput-root": {
-                  "& fieldset": { borderColor: "#2196f3" },
-                  "&:hover fieldset": { borderColor: "#1976d2" },
-                },
-              }}
             />
+
             <TextField
               label="Confirm Password"
               type="password"
@@ -113,37 +141,35 @@ const Signup = () => {
               margin="normal"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              sx={{
-                "& .MuiInputLabel-root": { color: "#2196f3" },
-                "& .MuiOutlinedInput-root": {
-                  "& fieldset": { borderColor: "#2196f3" },
-                  "&:hover fieldset": { borderColor: "#1976d2" },
-                },
-              }}
             />
+
             <Button
+              type="submit"
               variant="contained"
-              color="primary"
               fullWidth
-              onClick={handleSignup}
+              disabled={loading}
               sx={{
                 mt: 2,
-                backgroundColor: "#2196f3",
+                backgroundColor: "#C2410C",
                 "&:hover": {
-                  backgroundColor: "#1976d2",
+                  backgroundColor: "#9A3412",
                 },
               }}
             >
-              Sign Up
+              {loading ? "Creating Account..." : "Sign Up"}
             </Button>
           </form>
         </CardContent>
+
         <CardActions sx={{ justifyContent: "center" }}>
           <Typography variant="body2">
             Already have an account?{" "}
             <Link
               to="/login"
-              style={{ textDecoration: "none", color: "#1976d2" }}
+              style={{
+                textDecoration: "none",
+                color: "#9A3412",
+              }}
             >
               Login
             </Link>

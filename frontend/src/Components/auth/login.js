@@ -1,4 +1,4 @@
-// src/Components/Auth/Login.js
+
 import React, { useState } from "react";
 import {
   TextField,
@@ -9,30 +9,59 @@ import {
   CardContent,
   CardActions,
 } from "@mui/material";
+
 import { Link, useNavigate } from "react-router-dom";
 import { logIn } from "../../APIs/User";
 
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+
   const navigate = useNavigate();
 
   const handleLogin = async (e) => {
     e.preventDefault();
+
+    if (!email.trim() || !password) {
+      alert("Please enter email and password");
+      return;
+    }
+
     try {
-      let response = await logIn({ email, password });
+      setLoading(true);
 
-      console.log(response.data.token);
+      const response = await logIn({
+        email: email.trim().toLowerCase(),
+        password,
+      });
 
-      localStorage.setItem("token", response.data.token);
-      localStorage.setItem("crUserId", response.data.user._id);
-      localStorage.setItem("email", email);
-      localStorage.setItem("name", response.data.user.name);
+      const { token, user } = response.data;
 
+      if (!token || !user?._id) {
+        throw new Error("Invalid login response from server");
+      }
+
+      // Store authentication details
+      localStorage.setItem("token", token);
+      localStorage.setItem("crUserId", user._id);
+      localStorage.setItem("email", user.email || email.trim().toLowerCase());
+      localStorage.setItem("name", user.name || "");
+
+      // Redirect after login
       navigate("/dashboard");
+
     } catch (error) {
-      console.log("login failed", error);
-      alert("Login Failed");
+      console.error("Login failed:", error);
+
+      alert(
+        error.response?.data?.message ||
+        error.message ||
+        "Login failed. Please check your credentials."
+      );
+
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -43,7 +72,6 @@ const Login = () => {
         justifyContent: "center",
         alignItems: "center",
         minHeight: "100vh",
-        // background: 'linear-gradient(45deg, #6a11cb 0%, #2575fc 100%)',
         backgroundImage: `url('../bg.png')`,
         backgroundSize: "cover",
         backgroundPosition: "center",
@@ -67,7 +95,8 @@ const Login = () => {
           >
             Welcome Back!
           </Typography>
-          <form>
+
+          <form onSubmit={handleLogin}>
             <TextField
               label="Email"
               type="email"
@@ -75,14 +104,8 @@ const Login = () => {
               margin="normal"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              sx={{
-                "& .MuiInputLabel-root": { color: "#2575fc" },
-                "& .MuiOutlinedInput-root": {
-                  "& fieldset": { borderColor: "#2575fc" },
-                  "&:hover fieldset": { borderColor: "#6a11cb" },
-                },
-              }}
             />
+
             <TextField
               label="Password"
               type="password"
@@ -90,37 +113,35 @@ const Login = () => {
               margin="normal"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              sx={{
-                "& .MuiInputLabel-root": { color: "#2575fc" },
-                "& .MuiOutlinedInput-root": {
-                  "& fieldset": { borderColor: "#2575fc" },
-                  "&:hover fieldset": { borderColor: "#6a11cb" },
-                },
-              }}
             />
+
             <Button
-              onClick={handleLogin}
+              type="submit"
               variant="contained"
-              color="primary"
               fullWidth
+              disabled={loading}
               sx={{
                 mt: 2,
-                backgroundColor: "#006BFF",
+                backgroundColor: "#C2410C",
                 "&:hover": {
-                  backgroundColor: "#0B2F9F",
+                  backgroundColor: "#9A3412",
                 },
               }}
             >
-              Login
+              {loading ? "Logging in..." : "Login"}
             </Button>
           </form>
         </CardContent>
+
         <CardActions sx={{ justifyContent: "center" }}>
           <Typography variant="body2">
             Don't have an account?{" "}
             <Link
               to="/signup"
-              style={{ textDecoration: "none", color: "#2575fc" }}
+              style={{
+                textDecoration: "none",
+                color: "#C2410C",
+              }}
             >
               Sign Up
             </Link>

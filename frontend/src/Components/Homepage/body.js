@@ -63,7 +63,7 @@ function Body() {
       Collaborate &amp; Create
     </p>
 
-    <h1 className="font-serif text-5xl md:text-6xl font-bold leading-[1.05] text-slate-900 mb-5">
+    <h1 className="font-display text-5xl md:text-6xl font-bold leading-[1.05] text-slate-900 mb-5">
       Welcome to DEV<span className="text-orange-700">Connect</span>
     </h1>
 
@@ -89,153 +89,102 @@ function Body() {
   </div>
 </section>
       {/* About Section */}
-     <section
-  ref={aboutSectionRef}
-  className="mx-4 md:mx-12 lg:mx-24 my-16 rounded-3xl overflow-hidden bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-900 py-20 px-6 shadow-xl"
->
-  <div className="container mx-auto text-center">
-    <h2 className="text-4xl font-bold text-white mb-6">
-      About DevConnect
-    </h2>
-
-    <p className="text-blue-100 text-lg max-w-3xl mx-auto mb-8 leading-relaxed">
-      DevConnect is an innovative platform designed to help developers
-      connect, collaborate, and form teams for hackathons and coding contests.
-      Whether you're a beginner or an expert, DevConnect makes it easy to find
-      team members with similar interests, communicate through chat, and share
-      resources for successful projects.
-    </p>
-
-    <button className="bg-white text-blue-700 font-semibold px-8 py-3 rounded-xl hover:bg-blue-50 hover:scale-105 shadow-lg transition-all duration-300">
-      Learn More
-    </button>
-  </div>
-</section>
-
-      {/* Combined Services & Features Section */}
-
-
-
-<section className="mx-4 md:mx-12 lg:mx-20 my-16 py-16 px-6 md:px-10 rounded-3xl bg-gradient-to-r from-blue-500 to-purple-500 shadow-xl">
-
-  <div className="container mx-auto text-center text-white">
-
-    <h2 className="text-4xl font-bold mb-4">
-      Our Services & Features
-    </h2>
-
-    <p className="text-blue-50 mb-12 text-lg">
-      Everything you need to connect, collaborate, and grow as a developer.
-    </p>
-
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-
-      {/* Profile Creation */}
-      <div className="bg-white p-8 rounded-2xl shadow-lg border border-white/50 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
-        <UserRound className="w-12 h-12 mx-auto mb-5 text-blue-600" strokeWidth={1.8} />
-        <h3 className="text-xl font-bold mb-3 text-blue-700">
-          Profile Creation
-        </h3>
-        <p className="text-gray-600 leading-relaxed">
-          Customize your profile with skills, interests, and experiences,
-          making it easier for others to connect with you.
-        </p>
-      </div>
-
-      {/* Real-Time Chat */}
-      <div className="bg-white p-8 rounded-2xl shadow-lg border border-white/50 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
-        <MessageCircle className="w-12 h-12 mx-auto mb-5 text-purple-600" strokeWidth={1.8} />
-        <h3 className="text-xl font-bold mb-3 text-blue-700">
-          Real-Time Chat
-        </h3>
-        <p className="text-gray-600 leading-relaxed">
-          Chat live with teammates, share resources, and keep project
-          discussions centralized and accessible.
-        </p>
-      </div>
-
-      {/* Hackathons & Events */}
-      <div className="bg-white p-8 rounded-2xl shadow-lg border border-white/50 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
-        <Trophy className="w-12 h-12 mx-auto mb-5 text-yellow-500" strokeWidth={1.8} />
-        <h3 className="text-xl font-bold mb-3 text-blue-700">
-          Hackathons & Events
-        </h3>
-        <p className="text-gray-600 leading-relaxed">
-          Browse upcoming events, join teams, and stay updated on
-          important dates and deadlines.
-        </p>
-      </div>
-
-      {/* Resource Sharing */}
-      <div className="bg-white p-8 rounded-2xl shadow-lg border border-white/50 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
-        <Share2 className="w-12 h-12 mx-auto mb-5 text-green-600" strokeWidth={1.8} />
-        <h3 className="text-xl font-bold mb-3 text-blue-700">
-          Resource Sharing
-        </h3>
-        <p className="text-gray-600 leading-relaxed">
-          Easily share links, code snippets, documents, and other
-          resources with teammates.
-        </p>
-      </div>
-
-      {/* Team Formation */}
-      <div className="bg-white p-8 rounded-2xl shadow-lg border border-white/50 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
-        <UsersRound className="w-12 h-12 mx-auto mb-5 text-indigo-600" strokeWidth={1.8} />
-        <h3 className="text-xl font-bold mb-3 text-blue-700">
-          Team Formation
-        </h3>
-        <p className="text-gray-600 leading-relaxed">
-          Find compatible team members based on skills and project
-          interests, ensuring strong and effective teams.
-        </p>
-      </div>
-
-      {/* Project Insights */}
-      <div className="bg-white p-8 rounded-2xl shadow-lg border border-white/50 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
-        <ChartNoAxesCombined className="w-12 h-12 mx-auto mb-5 text-pink-600" strokeWidth={1.8} />
-        <h3 className="text-xl font-bold mb-3 text-blue-700">
-          Project Insights
-        </h3>
-        <p className="text-gray-600 leading-relaxed">
-          Gain valuable insights into your projects with stats,
-          feedback, and guidance from experts.
-        </p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-      {/* Testimonials Section */}
-      <section className="bg-gradient-to-b from-gray-100 to-white py-32">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-4xl font-bold text-blue-700/90 mb-10">What Our Users Say</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-            <div className="bg-indigo-100 p-6 rounded-lg shadow-lg hover:shadow-xl transition duration-300">
-              <p className="text-lg text-gray-700 italic">"DevConnect helped me find the perfect team for my hackathon. The experience was seamless and fun!"</p>
-              <h3 className="mt-4 font-semibold text-blue-700">- Arav T.</h3>
+      <section
+        ref={aboutSectionRef}
+        className="mx-4 md:mx-12 lg:mx-24 my-16 grid items-center gap-10 rounded-3xl bg-[#0B1220] px-6 py-16 text-white shadow-xl md:grid-cols-2 md:px-14"
+      >
+        <div>
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-orange-400">About</p>
+          <h2 className="font-display mt-3 mb-6 text-4xl font-bold md:text-5xl">About DevConnect</h2>
+          <p className="mb-8 text-lg leading-relaxed text-slate-300">
+            DevConnect is an innovative platform designed to help developers connect, collaborate, and form teams for
+            hackathons and coding contests. Whether you're a beginner or an expert, DevConnect makes it easy to find team
+            members with similar interests, communicate through chat, and share resources for successful projects.
+          </p>
+          <button className="rounded-full bg-orange-700 px-8 py-3 font-semibold text-white transition hover:bg-orange-600 hover:scale-105">
+            Learn More
+          </button>
+        </div>
+        <div className="grid grid-cols-2 gap-4">
+          {[
+            [UsersRound, 'Find teammates'],
+            [MessageCircle, 'Chat live'],
+            [Share2, 'Share resources'],
+            [Trophy, 'Join hackathons'],
+          ].map(([Icon, label]) => (
+            <div key={label} className="flex flex-col gap-3 rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-md">
+              <Icon className="h-8 w-8 text-orange-400" strokeWidth={1.8} />
+              <p className="font-semibold">{label}</p>
             </div>
-            <div className="bg-indigo-100 p-6 rounded-lg shadow-lg hover:shadow-xl transition duration-300">
-              <p className="text-lg text-gray-700 italic">"The real-time chat and resource sharing features are game-changers for remote team collaboration."</p>
-              <h3 className="mt-4 font-semibold text-blue-700">- Sam K.</h3>
-            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Services & Features */}
+      <section className="mx-4 md:mx-12 lg:mx-20 my-16 px-2 md:px-6">
+        <div className="container mx-auto max-w-6xl">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-orange-700">What you get</p>
+          <h2 className="font-display mt-2 text-4xl font-bold text-[#0B1220] md:text-5xl">Our Services &amp; Features</h2>
+          <p className="mt-3 mb-10 max-w-xl text-lg text-slate-600">
+            Everything you need to connect, collaborate, and grow as a developer.
+          </p>
+
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              [UserRound, 'Profile Creation', 'Customize your profile with skills, interests, and experiences, making it easier for others to connect with you.', 'text-orange-700 bg-orange-100'],
+              [MessageCircle, 'Real-Time Chat', 'Chat live with teammates, share resources, and keep project discussions centralized and accessible.', 'text-teal-700 bg-teal-100'],
+              [Trophy, 'Hackathons & Events', 'Browse upcoming events, join teams, and stay updated on important dates and deadlines.', 'text-pink-700 bg-pink-100'],
+              [Share2, 'Resource Sharing', 'Easily share links, code snippets, documents, and other resources with teammates.', 'text-green-700 bg-green-100'],
+              [UsersRound, 'Team Formation', 'Find compatible team members based on skills and project interests, ensuring strong and effective teams.', 'text-indigo-700 bg-indigo-100'],
+              [ChartNoAxesCombined, 'Project Insights', 'Gain valuable insights into your projects with stats, feedback, and guidance from experts.', 'text-amber-700 bg-amber-100'],
+            ].map(([Icon, title, text, tone]) => (
+              <div
+                key={title}
+                className="rounded-3xl border border-white/80 border-t-4 border-t-orange-700 bg-white/70 p-8 shadow-lg backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl"
+              >
+                <div className={`mb-5 flex h-14 w-14 items-center justify-center rounded-2xl ${tone}`}>
+                  <Icon className="h-7 w-7" strokeWidth={1.8} />
+                </div>
+                <h3 className="font-display mb-2 text-2xl font-bold text-[#0B1220]">{title}</h3>
+                <p className="leading-relaxed text-slate-600">{text}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
-      
-      {/* Call to Action */}
-      <section className="bg-gradient-to-r from-blue-500 to-purple-500 text-white py-32 flex flex-col justify-center">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-4xl font-bold mb-6">Ready to Join?</h2>
-          <p className="text-lg mb-10">Collaborate with talented developers and turn your ideas into reality!</p>
-          <button
-            onClick={openModal}
-            className="bg-white text-blue-600 font-semibold px-8 py-3 rounded-lg shadow-lg hover:bg-red-400/80 hover:text-white transition duration-300"
-          >
-            Join Now
-          </button>
+
+      {/* Testimonials Section */}
+      <section className="mx-4 md:mx-12 lg:mx-24 my-16">
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-orange-700">Community stories</p>
+        <h2 className="font-display mt-2 mb-10 text-4xl font-bold text-[#0B1220] md:text-5xl">What Our Users Say</h2>
+        <div className="grid gap-6 md:grid-cols-[1.4fr_1fr]">
+          <div className="flex min-h-[320px] flex-col justify-between gap-8 rounded-3xl bg-[#1C1410] p-8 text-white shadow-xl md:p-12">
+            <p className="font-display text-2xl font-semibold leading-snug md:text-3xl">
+              “DevConnect helped me find the perfect team for my hackathon. The experience was seamless and fun!”
+            </p>
+            <p className="font-semibold text-orange-300">Arav T.</p>
+          </div>
+          <div className="flex flex-col justify-between gap-8 rounded-3xl border border-white/80 bg-white/70 p-8 shadow-lg backdrop-blur-md">
+            <p className="text-lg leading-relaxed text-slate-700">
+              “The real-time chat and resource sharing features are game-changers for remote team collaboration.”
+            </p>
+            <p className="font-semibold text-[#0B1220]">Sam K.</p>
+          </div>
         </div>
+      </section>
+
+      {/* Call to Action */}
+      <section className="mx-4 md:mx-12 lg:mx-24 my-16 rounded-3xl bg-orange-700 px-6 py-20 text-center text-white shadow-xl">
+        <h2 className="font-display mx-auto mb-4 max-w-2xl text-4xl font-bold leading-tight md:text-5xl">
+          Your next great project starts with a teammate.
+        </h2>
+        <p className="mb-8 text-lg text-orange-100">Collaborate with talented developers and turn your ideas into reality!</p>
+        <button
+          onClick={openModal}
+          className="rounded-full bg-white px-8 py-3 font-semibold text-[#0B1220] shadow-lg transition hover:bg-[#0B1220] hover:text-white"
+        >
+          Join Now
+        </button>
       </section>
 
       {/* Modal for ProfileForm */}

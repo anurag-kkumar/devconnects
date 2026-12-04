@@ -1,56 +1,65 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { FaGithub, FaLinkedin, FaTwitter, FaYoutube, FaDiscord } from 'react-icons/fa';
+
+const social = [
+  { label: 'GitHub', href: 'https://github.com', Icon: FaGithub },
+  { label: 'LinkedIn', href: 'https://linkedin.com', Icon: FaLinkedin },
+  { label: 'X', href: 'https://x.com', Icon: FaTwitter },
+  { label: 'YouTube', href: 'https://youtube.com', Icon: FaYoutube },
+  { label: 'Discord', href: 'https://discord.com', Icon: FaDiscord },
+];
+
+const linkClass = 'block py-1.5 text-slate-300 hover:text-orange-300 transition';
 
 function Footer() {
   return (
-    <footer className="bg-gray-800 text-white">
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-8">
-          
-          {/* Colab Info */}
-          <div>
-            <h3 className="text-2xl font-bold mb-4 text-blue-300">DEVConnect</h3>
-            <p className="text-gray-400 mb-4">Empowering developers to work together, connect, and build amazing projects. Join us to collaborate on hackathons and projects worldwide.</p>
-            <p className="text-gray-500 text-sm">&copy; {new Date().getFullYear()} DEVConnect. All rights reserved.</p>
+    <footer className="bg-[#0B1220] text-white mt-auto">
+      <div className="container mx-auto px-6 pt-16 pb-8">
+        <div className="flex flex-wrap justify-between gap-12">
+          <div className="max-w-xs">
+            <h3 className="font-display text-2xl font-bold">DEV<span className="text-orange-400">Connect</span></h3>
+            <p className="mt-3 text-slate-300 leading-relaxed">
+              A community where developers find teammates, mentors, and momentum.
+            </p>
+            <div className="mt-5 flex gap-2.5">
+              {social.map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  aria-label={label}
+                  className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white hover:bg-orange-700 transition"
+                >
+                  <Icon />
+                </a>
+              ))}
+            </div>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h3 className="text-xl font-semibold mb-4">Quick Links</h3>
-            <ul className="space-y-2 text-gray-400">
-              <li><Link to="/" className="hover:text-blue-300 transition">About Us</Link></li>
-              <li><Link to="/" className="hover:text-blue-300 transition">Contact</Link></li>
-              <li><Link to="/" className="hover:text-blue-300 transition">Services</Link></li>
-              <li><Link to="/" className="hover:text-blue-300 transition">Privacy Policy</Link></li>
-            </ul>
-          </div>
-
-          {/* Resources */}
-          <div>
-            <h3 className="text-xl font-semibold mb-4">Resources</h3>
-            <ul className="space-y-2 text-gray-400">
-              <li><Link to="/" className="hover:text-blue-300 transition">Blog</Link></li>
-             
-              <li><Link to="/" className="hover:text-blue-300 transition">Support</Link></li>
-           
-            </ul>
-          </div>
-
-          {/* Connect */}
-          <div>
-            <h3 className="text-xl font-semibold mb-4">Connect</h3>
-            <ul className="space-y-2 text-gray-400">
-              <li><a href="https://github.com" className="hover:text-blue-300 transition">GitHub</a></li>
-              
-            
-            </ul>
+          <div className="flex flex-wrap gap-16">
+            <div>
+              <p className="font-semibold mb-2">Company</p>
+              <Link to="/" className={linkClass}>About</Link>
+              <Link to="/" className={linkClass}>FAQs</Link>
+              <Link to="/" className={linkClass}>Contact</Link>
+            </div>
+            <div>
+              <p className="font-semibold mb-2">Community</p>
+              <a href="https://github.com" className={linkClass}>GitHub</a>
+              <Link to="/home_eventslist" className={linkClass}>Events</Link>
+              <Link to="/" className={linkClass}>Blog</Link>
+            </div>
+            <div>
+              <p className="font-semibold mb-2">Legal</p>
+              <Link to="/" className={linkClass}>Terms</Link>
+              <Link to="/" className={linkClass}>Privacy</Link>
+            </div>
           </div>
         </div>
 
-        {/* Bottom Divider */}
-        <div className="mt-10 border-t border-gray-600 pt-6 text-center text-gray-500 text-sm">
-          <p>Designed by DEVConnect Team • Built for Developers</p>
-        </div>
+        <p className="mt-12 border-t border-white/10 pt-6 text-sm text-slate-400">
+          &copy; {new Date().getFullYear()} DEVConnect. All rights reserved.
+        </p>
       </div>
     </footer>
   );

@@ -26,7 +26,7 @@ const Sidebar = ({ setActiveComponent }) => {
   return (
     <aside className="
       group
-      bg-slate-900/55
+      bg-[#0B1220]/90
       backdrop-blur-xl
       border-r border-white/20
       text-white
@@ -56,7 +56,7 @@ const Sidebar = ({ setActiveComponent }) => {
               hover:bg-white/15
               hover:border-white/20
               hover:shadow-lg
-              hover:text-sky-200
+              hover:text-orange-200
               whitespace-nowrap
               transition-all duration-200
               w-full
