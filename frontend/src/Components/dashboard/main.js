@@ -48,11 +48,17 @@ const Dashboard = () => {
       </div>
       <div className="flex flex-1 pt-16">
         {/* <Sidebar /> */}
-        <div className="fixed top-16 left-0 h-full w-55 shadow-md z-10 mt-1">
-          <Sidebar setActiveComponent={setActiveComponent} />
-        </div>
-        <main className="flex-1 ml-60 pt-6 pl-10 pr-6 bg-gray-200 overflow-y-auto">
-        <h2 className="text-3xl font-semibold mb-6 text-slate-600/90 hover:text-blue-800/90">Welcome to CollabAt Dashboard</h2>
+       <div className="fixed top-16 left-0 bottom-0 z-20 shadow-md">
+  <Sidebar setActiveComponent={setActiveComponent} />
+</div>
+       <main className="
+  flex-1 min-w-0
+  ml-16
+  pt-6 px-6
+  bg-gray-200
+  overflow-y-auto
+">
+        <h2 className="text-3xl font-semibold mb-6 text-slate-600/90 hover:text-blue-800/90">Welcome to DevConnect Dashboard</h2>
           
           {/* Features */}
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 mb-8">

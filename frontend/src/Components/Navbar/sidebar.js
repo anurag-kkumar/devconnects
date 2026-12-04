@@ -1,42 +1,80 @@
-// src/Components/Sidebar.js
+
 import React from 'react';
-import { FaUser, FaUsers, FaUserFriends, FaRegCommentDots, FaFolderOpen, FaBookOpen,FaCalendarAlt, FaComments } from 'react-icons/fa';
+import {
+  FaUser,
+  FaUsers,
+  FaUserFriends,
+  FaRegCommentDots,
+  FaFolderOpen,
+  FaBookOpen,
+  FaCalendarAlt,
+  FaComments
+} from 'react-icons/fa';
 
 const Sidebar = ({ setActiveComponent }) => {
+  const menuItems = [
+    { name: 'Profile', component: 'Profile', icon: FaUser },
+    { name: 'Connections', component: 'Connections', icon: FaUserFriends },
+    { name: 'Chat Room', component: 'ChatRoom', icon: FaRegCommentDots },
+    { name: 'Team Groups', component: 'TeamGroups', icon: FaUsers },
+    { name: 'Resources', component: 'ResourceSharing', icon: FaFolderOpen },
+    { name: 'Events', component: 'Events', icon: FaCalendarAlt },
+    { name: 'Discussion Rooms', component: 'DiscussionRooms', icon: FaComments },
+    { name: 'Insights & Blog', component: 'Insights', icon: FaBookOpen },
+  ];
+
   return (
-    <aside className="bg-slate-800 text-white w-64 p-5 min-h-screen flex flex-col space-y-4 shadow-lg">
-      <button onClick={() => setActiveComponent('Profile')} className="flex items-center space-x-3 p-3 hover:bg-red-300/25 rounded hover:text-lg">
-        <FaUser className="text-xl" />
-        <span>Profile</span>
-      </button>
-      <button onClick={() => setActiveComponent('Connections')} className="flex items-center space-x-3 p-3 hover:bg-red-300/25 rounded hover:text-lg">
-        <FaUserFriends className="text-xl" />
-        <span>Connections</span>
-      </button>
-      <button onClick={() => setActiveComponent('ChatRoom')} className="flex items-center space-x-3 p-3 hover:bg-red-300/25 rounded hover:text-lg">
-        <FaRegCommentDots className="text-xl" />
-        <span>Chat Room</span>
-      </button>
-      <button onClick={() => setActiveComponent('TeamGroups')} className="flex items-center space-x-3 p-3 hover:bg-red-300/25 rounded hover:text-lg">
-        <FaUsers className="text-xl" /> 
-        <span>Team Groups</span>
-      </button>
-      <button onClick={() => setActiveComponent('ResourceSharing')} className="flex items-center space-x-3 p-3 hover:bg-red-300/25 rounded hover:text-lg">
-        <FaFolderOpen className="text-xl" />
-        <span>Resources</span>
-      </button>
-      <button onClick={() => setActiveComponent('Events')} className="flex items-center space-x-3 p-3 hover:bg-red-300/25 rounded hover:text-lg">
-        <FaCalendarAlt className="text-xl" />
-        <span>Events</span>
-      </button>
-      <button onClick={() => setActiveComponent('DiscussionRooms')} className="flex items-center space-x-3 p-3 hover:bg-red-300/25 rounded hover:text-lg">
-        <FaComments className="text-xl" />
-        <span>Discussion Rooms</span>
-      </button>
-      <button onClick={() => setActiveComponent('Insights')} className="flex items-center space-x-3 p-3 hover:bg-red-300/25 rounded hover:text-lg">
-        <FaBookOpen className="text-xl" />
-        <span>Insights & Blog</span>
-      </button>
+    <aside className="
+      group
+      bg-slate-900/55
+      backdrop-blur-xl
+      border-r border-white/20
+      text-white
+      w-16 hover:w-64
+      p-3 hover:p-5
+      min-h-screen
+      flex flex-col
+      space-y-4
+      shadow-[4px_0_30px_rgba(0,0,0,0.12)]
+      transition-all duration-300 ease-in-out
+      overflow-hidden
+      flex-shrink-0
+    ">
+
+      {menuItems.map((item) => {
+        const Icon = item.icon;
+
+        return (
+          <button
+            key={item.name}
+            onClick={() => setActiveComponent(item.component)}
+            title={item.name}
+            className="
+              flex items-center gap-4
+              p-3 rounded-xl
+              border border-transparent
+              hover:bg-white/15
+              hover:border-white/20
+              hover:shadow-lg
+              hover:text-sky-200
+              whitespace-nowrap
+              transition-all duration-200
+              w-full
+            "
+          >
+            <Icon className="text-xl min-w-5" />
+
+            <span className="
+              opacity-0
+              group-hover:opacity-100
+              transition-opacity duration-200
+            ">
+              {item.name}
+            </span>
+          </button>
+        );
+      })}
+
     </aside>
   );
 };

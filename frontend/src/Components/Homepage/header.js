@@ -4,14 +4,14 @@ import { Link } from 'react-router-dom';
 
 function Header({ scrollToAbout }) {
   return (
-    <header className="bg-white shadow-md sticky top-0 z-10">
+    <header className="bg-[#F4F1EA] shadow-md sticky top-0 z-10">
       <div className="container mx-auto px-6 py-4">
         <nav className="flex items-center justify-between">
           
           {/* Logo */}
           <div className="text-3xl font-bold text-blue-700">
-            <Link to="/" className="text-blue-600 hover:text-blue-700 transition">
-              Collab<span className="font-extrabold text-sky-500">At</span>
+            <Link to="/" className="text-[#0B1220] hover:text-blue-700 transition">
+              DEV<span className="font-extrabold text-sky-500">Connect</span>
             </Link>
           </div>
 
@@ -19,19 +19,19 @@ function Header({ scrollToAbout }) {
           <div className="space-x-8 flex items-center">
             <Link
               to="/"
-              className="text-gray-700 hover:text-blue-600 border-2 border-white hover:border-blue-600 px-3 py-1 rounded-lg transition duration-200 text-lg"
+              className="text-gray-700 hover:text-blue-600 border-2 px-3 py-1 rounded-lg transition duration-200 text-lg"
             >
               Home
             </Link>
             <Link
               to="/home_eventslist"
-              className="text-gray-700 hover:text-blue-600 border-2 border-white hover:border-blue-600 px-3 py-1 rounded-lg transition duration-200 text-lg"
+              className="text-gray-700 hover:text-blue-600 border-2 px-3 py-1 rounded-lg transition duration-200 text-lg"
             >
               Events
             </Link>
             <button
               onClick={scrollToAbout}
-              className="text-gray-700 hover:text-blue-600 border-2 border-white hover:border-blue-600 px-3 py-1 rounded-lg transition duration-200 text-lg"
+              className="text-gray-700 hover:text-blue-600 border-2 px-3 py-1 rounded-lg transition duration-200 text-lg"
             >
               About
             </button>

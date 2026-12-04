@@ -37,25 +37,66 @@ const EventListings = () => {
   ]);
 
   return (
-    <div className="p-8 bg-slate-100 rounded-lg shadow-lg max-w-2xl mx-auto">
-      <Typography variant="h4" className="text-center font-extrabold text-blue-900/90 mb-4 pb-4">
+  <div
+    className="relative min-h-screen py-16 px-4 bg-cover bg-center bg-fixed"
+    style={{
+      backgroundImage: "url('https://ik.imagekit.io/dyp7q5hzjq/preview.webp')"
+    }}
+  >
+    {/* Dark overlay */}
+    <div className="absolute inset-0 bg-slate-950/60"></div>
+
+    {/* Content */}
+    <div className="relative z-10 p-8 bg-slate-100/95 backdrop-blur-sm rounded-2xl shadow-2xl max-w-2xl mx-auto">
+
+      <Typography
+        variant="h4"
+        className="text-center font-extrabold text-blue-900/90 mb-8 pb-4"
+      >
         Upcoming Hackathons & Contests
       </Typography>
+
       <ul className="space-y-6">
         {events.map((event, index) => (
-          <li key={index} className="border border-gray-300 bg-white rounded-lg p-8 hover:bg-yellow-50/20 hover:shadow-lg hover:border-yellow-500 transition-shadow duration-200 ease-in-out">
-            <img src={event.image} alt={event.name} className="w-full h-48 object-cover rounded-lg mb-4" />
-            <h3 className="text-2xl font-bold text-sky-700/95 mb-2">{event.name}</h3>
-            <p className="text-gray-500 text-lg mb-1"><strong>Date:</strong> {event.date}</p>
-            <p className="text-gray-500 text-lg mb-1"><strong>Location:</strong> {event.location}</p>
-            <p className="text-gray-500 text-lg mb-1"><strong>Organizer:</strong> {event.organizer}</p>
-            <p className="text-gray-500 text-lg mb-1"><strong>Event Type:</strong> {event.eventType}</p>
-            <p className="text-gray-600 mb-4">{event.description}</p>
-            <a 
-              href={event.link} 
-              target="_blank" 
+          <li
+            key={index}
+            className="border border-gray-300 bg-white rounded-xl p-8 hover:bg-yellow-50/20 hover:shadow-lg hover:border-yellow-500 transition-all duration-300"
+          >
+            <img
+              src={event.image}
+              alt={event.name}
+              className="w-full h-48 object-cover rounded-lg mb-4"
+            />
+
+            <h3 className="text-2xl font-bold text-sky-700/95 mb-2">
+              {event.name}
+            </h3>
+
+            <p className="text-gray-500 text-lg mb-1">
+              <strong>Date:</strong> {event.date}
+            </p>
+
+            <p className="text-gray-500 text-lg mb-1">
+              <strong>Location:</strong> {event.location}
+            </p>
+
+            <p className="text-gray-500 text-lg mb-1">
+              <strong>Organizer:</strong> {event.organizer}
+            </p>
+
+            <p className="text-gray-500 text-lg mb-1">
+              <strong>Event Type:</strong> {event.eventType}
+            </p>
+
+            <p className="text-gray-600 mb-5">
+              {event.description}
+            </p>
+
+            <a
+              href={event.link}
+              target="_blank"
               rel="noopener noreferrer"
-              className="bg-blue-900/90 hover:bg-sky-600/95 text-white px-8 py-2 rounded-lg font-semibold shadow-md transition-colors duration-200 ease-in-out"
+              className="inline-block bg-blue-900/90 hover:bg-sky-600/95 text-white px-8 py-2 rounded-lg font-semibold shadow-md transition-all duration-300 hover:scale-105"
             >
               Register Here
             </a>
@@ -63,7 +104,8 @@ const EventListings = () => {
         ))}
       </ul>
     </div>
-  );
+  </div>
+);
 };
 
 export default EventListings;
